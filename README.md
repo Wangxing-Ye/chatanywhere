@@ -200,5 +200,11 @@ iPhone 14 (6 GB RAM, iOS 26.6.2). Token speed with the same parameters.
 | Gemma 3 1B Q4_K_M | about 77–268 token/s | about 36 token/s |
 | Gemma 3 4B Q4_K_M | about 49–69 token/s | about 12 token/s |
 | Gemma 4 E2B Q4_0 | about 52–137 token/s | about 18–19 token/s |
+| LFM2.5-1.2B Q4_K_M | about 80–317 token/s | about 39–40 token/s |
+| LFM2.5-VL-1.6B Q4_K_M | about 265–318 token/s | about 39–40 token/s |
+| LFM3-1.7B Q4_K_M | about 112–198 token/s | about 26 token/s |
+| MiniCPM-V 4.7 1B Q4_K_M | about 90–267 token/s | about 46 token/s |
+| MiniCPM5-1B Q4_K_M | about 196–463 token/s | about 48–49 token/s |
+| MiniCPM5-2B Q4_K_M | about 161–186 token/s | about 20 token/s |
 
-Both phones are from before 2022. GPTAnywhere runs on most current phones.
+A generation speed of about 20 token/s or above is where the experience starts to feel good. Both phones are from before 2022. GPTAnywhere runs on most current phones with a better experience.

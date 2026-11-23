@@ -199,6 +199,12 @@ iPhone 14（6GB 内存，iOS 26.6.2），同样参数设置下的 Token 速度�
 | Qwen3.5-2B Q4_K_M | 约 54–144 token/s | 约 20 token/s |
 | Gemma 3 1B Q4_K_M | 约 77–268 token/s | 约 36 token/s |
 | Gemma 3 4B Q4_K_M | 约 49–69 token/s | 约 12 token/s |
-| Gemma 4 E2B Q4_0 | 约 52–137 token/s | 约 18–19 token/s |  
+| Gemma 4 E2B Q4_0 | 约 52–137 token/s | 约 18–19 token/s |
+| LFM2.5-1.2B Q4_K_M | 约 80–317 token/s | 约 39–40 token/s |
+| LFM2.5-VL-1.6B Q4_K_M | 约 265–318 token/s | 约 39–40 token/s |
+| LFM3-1.7B Q4_K_M | 约 112–198 token/s | 约 26 token/s |
+| MiniCPM-V 4.7 1B Q4_K_M | 约 90–267 token/s | 约 46 token/s |
+| MiniCPM5-1B Q4_K_M | 约 196–463 token/s | 约 48–49 token/s |
+| MiniCPM5-2B Q4_K_M | 约 161–186 token/s | 约 20 token/s |
 
-以上是两款都是2022年之前的移动设备，当前绝大部分手机可以顺利运行 GPTAnywhere。
+生成速度大约 20 token/s 或以上时，使用体验开始感觉不错。以上两款都是 2022 年之前的手机。当前绝大部分手机运行 GPTAnywhere 会更顺畅。
