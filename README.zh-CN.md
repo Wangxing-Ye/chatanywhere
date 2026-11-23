@@ -158,7 +158,7 @@ flutter run -d <设备号> --debug
 ## 测试
 
 Android  
-Galaxy S21（8GB 内存，机型 SM-G991U，Android 13）。内存低于 12GB，Gemma 4 E4B 不可选。内存低于 16GB，Qwen3-ASR 1.7B float32 不可选。
+Galaxy S21（8GB 内存，机型 SM-G991U，Android 13）。内存为 6GB 或更低时，Qwen3.5-4B 不可选。内存低于 12GB，Gemma 4 E4B 不可选。内存低于 16GB，Qwen3-ASR 1.7B float32 不可选。
 
 文本模型
 
@@ -190,7 +190,19 @@ Token 速度
 | MiniCPM5-2B Q4_K_M | 约 15–16 token/s | 约 11 token/s |
 
 iOS  
-iPhone 14（6GB 内存，iOS 26.6.2），同样参数设置下的 Token 速度。
+iPhone 14（6GB 内存，iOS 26.6.2）。
+
+文本模型
+
+- 可选：Qwen3-1.7B（1.28 GB）、Qwen3.5-0.8B（580 MB）、Qwen3.5-2B（1.40 GB）、Gemma 3 1B（806 MB）、Gemma 3 4B（2.49 GB）、Gemma 4 E2B（2.84 GB）、LFM2.5-1.2B（731 MB）、LFM2.5-VL-1.6B（731 MB）、LFM3-1.7B（1.10 GB）、MiniCPM-V 4.7 1B（672 MB）、MiniCPM5-1B（688 MB）、MiniCPM5-2B（1.56 GB）
+- 不可选：Qwen3.5-4B（3.01 GB）、Gemma 4 E4B（4.59 GB）
+
+语音模型
+
+- 可选：SenseVoice（938 MB）、Whisper-small（488 MB）、Whisper-medium（1.53 GB）、Qwen3-ASR 0.6B int8（983 MB）、Qwen3-ASR 1.7B int8（2.40 GB）
+- 不可选：Qwen3-ASR 0.6B float32（3.76 GB）、Qwen3-ASR 1.7B float32（9.40 GB）
+
+同样参数设置下的 Token 速度。
 
 | 模型 | 提示 | 生成 |
 | --- | --- | --- |
@@ -207,4 +219,6 @@ iPhone 14（6GB 内存，iOS 26.6.2），同样参数设置下的 Token 速度�
 | MiniCPM5-1B Q4_K_M | 约 196–463 token/s | 约 48–49 token/s |
 | MiniCPM5-2B Q4_K_M | 约 161–186 token/s | 约 20 token/s |
 
-生成速度大约 20 token/s 或以上时，使用体验开始感觉不错。以上两款都是 2022 年之前的手机。当前绝大部分手机运行 GPTAnywhere 会更顺畅。
+总结
+
+生成速度大约 20 token/s 或以上时，使用体验开始感觉不错。以上速度来自 2021 年的 Galaxy S21 和 2022 年的 iPhone 14。近三年的主流 Android 手机从 8 GB 起。iPhone 15 Pro 和 iPhone 16 全系是 8 GB，iPhone 17 / 18 是 8 GB，iPhone 17 Pro 和 iPhone 18 Pro 是 12 GB。同时这些手机的处理器也更快，提供更强的推理能力。GPTAnywhere 会更顺畅的运行。

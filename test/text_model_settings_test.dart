@@ -40,13 +40,26 @@ void main() {
     expect(downloadPercent(10, 0), isNull);
   });
 
-  test('Gemma 4 E4B needs 12 GiB and Qwen3.5-4B does not', () {
+  test('Gemma 4 E4B needs 12 GiB and Qwen3.5-4B needs more than 6 GiB', () {
     expect(
       TextModelChoice.gemma4E4b.allowedWith(gemma4E4bMinBytes - 1),
       isFalse,
     );
     expect(TextModelChoice.gemma4E4b.allowedWith(gemma4E4bMinBytes), isTrue);
     expect(TextModelChoice.gemma4E4b.allowedWith(null), isFalse);
+    expect(
+      TextModelChoice.qwen35_4b.allowedWith(6 * 1024 * 1024 * 1024),
+      isFalse,
+    );
+    expect(
+      TextModelChoice.qwen35_4b.allowedWith(qwen35_4bMinBytes),
+      isTrue,
+    );
+    expect(TextModelChoice.qwen35_4b.allowedWith(null), isFalse);
+    expect(
+      resolveTextModel(TextModelChoice.qwen35_4b, 6 * 1024 * 1024 * 1024),
+      TextModelChoice.qwen31_7b,
+    );
     expect(
       resolveTextModel(TextModelChoice.qwen35_4b, gemma4E4bMinBytes - 1),
       TextModelChoice.qwen35_4b,
@@ -118,6 +131,29 @@ void main() {
     await tester.tap(find.byType(SwitchListTile));
     await tester.pump();
     expect((await harness.store.load()).thinkingEnabled, isTrue);
+  });
+
+  testWidgets('6 GiB memory blocks the Qwen3.5-4B download', (tester) async {
+    final harness = _Harness();
+    addTearDown(harness.dispose);
+
+    await tester.pumpWidget(harness.app(totalBytes: 6 * 1024 * 1024 * 1024));
+    await tester.pump();
+
+    final qwen4 = tester.widget<RadioListTile<TextModelChoice>>(
+      find.widgetWithText(RadioListTile<TextModelChoice>, 'Qwen3.5-4B'),
+    );
+    expect(qwen4.enabled, isFalse);
+    expect(qwen4.secondary, isNull);
+    expect(find.text('8 B. Not enough memory on this phone'), findsNWidgets(2));
+    final e2b = tester.widget<RadioListTile<TextModelChoice>>(
+      find.widgetWithText(RadioListTile<TextModelChoice>, 'Gemma 4 E2B'),
+    );
+    expect(e2b.enabled, isTrue);
+
+    await tester.tap(find.text('Qwen3.5-4B'));
+    await tester.pump();
+    expect((await harness.store.load()).textModel, TextModelChoice.qwen31_7b);
   });
 
   testWidgets('12GB memory lets Qwen3.5-4B be selected', (tester) async {

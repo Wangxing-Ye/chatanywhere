@@ -158,7 +158,7 @@ flutter run -d <device-id> --debug
 ## Tests
 
 Android  
-Galaxy S21 (8 GB RAM, model SM-G991U, Android 13). When memory is under 12 GB, Gemma 4 E4B cannot be selected. When memory is under 16 GB, Qwen3-ASR 1.7B float32 cannot be selected.
+Galaxy S21 (8 GB RAM, model SM-G991U, Android 13). When memory is 6 GB or less, Qwen3.5-4B cannot be selected. When memory is under 12 GB, Gemma 4 E4B cannot be selected. When memory is under 16 GB, Qwen3-ASR 1.7B float32 cannot be selected.
 
 Text models
 
@@ -190,7 +190,19 @@ Parameters: context 2048, temperature 0.2, 4 threads. LFM2.5-VL-1.6B and MiniCPM
 | MiniCPM5-2B Q4_K_M | about 15–16 token/s | about 11 token/s |
 
 iOS  
-iPhone 14 (6 GB RAM, iOS 26.6.2). Token speed with the same parameters.
+iPhone 14 (6 GB RAM, iOS 26.6.2).
+
+Text models
+
+- Available: Qwen3-1.7B (1.28 GB), Qwen3.5-0.8B (580 MB), Qwen3.5-2B (1.40 GB), Gemma 3 1B (806 MB), Gemma 3 4B (2.49 GB), Gemma 4 E2B (2.84 GB), LFM2.5-1.2B (731 MB), LFM2.5-VL-1.6B (731 MB), LFM3-1.7B (1.10 GB), MiniCPM-V 4.7 1B (672 MB), MiniCPM5-1B (688 MB), MiniCPM5-2B (1.56 GB)
+- Unavailable: Qwen3.5-4B (3.01 GB), Gemma 4 E4B (4.59 GB)
+
+Speech models
+
+- Available: SenseVoice (938 MB), Whisper-small (488 MB), Whisper-medium (1.53 GB), Qwen3-ASR 0.6B int8 (983 MB), Qwen3-ASR 1.7B int8 (2.40 GB)
+- Unavailable: Qwen3-ASR 0.6B float32 (3.76 GB), Qwen3-ASR 1.7B float32 (9.40 GB)
+
+Token speed with the same parameters.
 
 | Model | Prompt | Generation |
 | --- | --- | --- |
@@ -207,4 +219,6 @@ iPhone 14 (6 GB RAM, iOS 26.6.2). Token speed with the same parameters.
 | MiniCPM5-1B Q4_K_M | about 196–463 token/s | about 48–49 token/s |
 | MiniCPM5-2B Q4_K_M | about 161–186 token/s | about 20 token/s |
 
-A generation speed of about 20 token/s or above is where the experience starts to feel good. Both phones are from before 2022. GPTAnywhere runs on most current phones with a better experience.
+Summary
+
+A generation speed of about 20 token/s or above is where the experience starts to feel good. These results are from a 2021 Galaxy S21 and a 2022 iPhone 14. Mainstream Android phones from the last three years start at 8 GB. iPhone 15 Pro and the iPhone 16 models have 8 GB. iPhone 17 / 18 have 8 GB, and iPhone 17 Pro and iPhone 18 Pro have 12 GB. Their processors are also faster and provide stronger inference. GPTAnywhere runs more smoothly on them.

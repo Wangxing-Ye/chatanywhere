@@ -3,6 +3,11 @@ import 'package:flutter/foundation.dart';
 /// Gemma 4 E4B stays unavailable when total memory is under 12 GiB.
 const gemma4E4bMinBytes = 12 * 1024 * 1024 * 1024;
 
+/// Qwen3.5-4B stays unavailable when total memory is 6 GiB or less.
+/// iPhone 14 reports exactly 6 GiB. An 8 GB phone reports above this and
+/// can still download the model.
+const qwen35_4bMinBytes = 6 * 1024 * 1024 * 1024 + 1;
+
 /// Qwen3-ASR 1.7B float32 stays unavailable when total memory is under 16 GiB.
 const qwen3Asr17Float32MinBytes = 16 * 1024 * 1024 * 1024;
 
@@ -10,7 +15,7 @@ enum TextModelChoice {
   qwen31_7b('qwen3-1.7b-q4-k-m', 'Qwen3-1.7B', 0),
   qwen35_0_8b('qwen3.5-0.8b-q4-k-m', 'Qwen3.5-0.8B', 0),
   qwen35_2b('qwen3.5-2b-q4-k-m', 'Qwen3.5-2B', 0),
-  qwen35_4b('qwen3.5-4b-q4-k-m', 'Qwen3.5-4B', 0),
+  qwen35_4b('qwen3.5-4b-q4-k-m', 'Qwen3.5-4B', qwen35_4bMinBytes),
   gemma3_1b('gemma-3-1b-it-q4-k-m', 'Gemma 3 1B', 0),
   gemma3_4b('gemma-3-4b-it-q4-k-m', 'Gemma 3 4B', 0),
   gemma4E2b('gemma-4-e2b-it-q4-0', 'Gemma 4 E2B', 0),
