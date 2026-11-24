@@ -19,6 +19,7 @@ import '../../services/wav_audio.dart';
 import '../settings/asr_settings_page.dart';
 import '../settings/text_model_settings_page.dart';
 import 'chat_session.dart';
+import 'model_reply_text.dart';
 
 class ChatPage extends StatefulWidget {
   const ChatPage({super.key, required this.session});
@@ -646,7 +647,7 @@ class _ChatPageState extends State<ChatPage> {
                 onPressed: () => _togglePlay(index),
                 icon: Icon(_playing == index ? Icons.stop : Icons.play_arrow),
               ),
-            if (message.text.isNotEmpty) SelectableText(message.text),
+            if (message.text.isNotEmpty) ModelReplyText(message.text),
           ],
         ),
       ),
