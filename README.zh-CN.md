@@ -6,20 +6,13 @@
 
 GPTAnywhere 在手机上使用端侧大模型实现对话，并翻译文字、图片和语音。模型下载到本机后可以离线使用，不按token付费，对话原文、图片、录音和结果也不会上传。无需联网、兼顾免费使用与隐私安全。
 
-<p align="center">
-  <img src="docs/screenshots/chat.jpg" width="30%" alt="对话">
-  <img src="docs/screenshots/chat-story.jpg" width="30%" alt="对话故事">
-  <img src="docs/screenshots/voice.jpg" width="30%" alt="语音翻译">
-</p>
-<p align="center">
-  <img src="docs/screenshots/text-models-1.jpg" width="30%" alt="文本模型">
-  <img src="docs/screenshots/text-models-2.jpg" width="30%" alt="文本模型，续">
-  <img src="docs/screenshots/speech-models.jpg" width="30%" alt="语音模型">
-</p>
+![对话](docs/screenshots/chat.jpg)![对话故事](docs/screenshots/chat-story.jpg)![语音翻译](docs/screenshots/voice.jpg)
+
+![文本模型](docs/screenshots/text-models-1.jpg)![文本模型，续](docs/screenshots/text-models-2.jpg)![语音模型](docs/screenshots/speech-models.jpg)
 
 ## 功能
 
-- **Chat**：与当前文字模型进行自由对话。最近几轮放进一次调用，放不下的更早轮次丢掉。对话目前只留在这次进程的内存里。Qwen3-1.7B、Gemma 3 1B、LFM2.5-1.2B、LFM3-1.7B、MiniCPM5-1B 和 MiniCPM5-2B 先识别图片文字再发给模型。其它模型，包括 LFM2.5-VL-1.6B 和 MiniCPM-V 4.7 1B，先使用该模型自己的 mmproj 对图片进行分析，再提交给模型。
+- **Chat**：与当前文字模型进行自由对话。最近几轮放进一次调用，放不下的更早轮次丢掉。对话目前只留在这次进程的内存里。Qwen3-1.7B、Gemma 3 1B、Phi-4-mini、LFM2.5-1.2B、LFM3-1.7B、MiniCPM5-1B 和 MiniCPM5-2B 先识别图片文字再发给模型。其它模型，包括 LFM2.5-VL-1.6B 和 MiniCPM-V 4.7 1B，先使用该模型自己的 mmproj 对图片进行分析，再提交给模型。
 - **Text**：通过当前文字模型对输入文本进行翻译，自动识别文本语言进行相互翻译。
 - **Photo**：识别出照片里的文字，再通过当前文字模型进行翻译。拍照后先裁剪，确认的区域才送去识别。
 - **Voice**：识别出所语音文件或录音的的文字，再通过当前文字模型进行翻译。单次录音最长 30 秒。
@@ -39,6 +32,8 @@ GPTAnywhere 在手机上使用端侧大模型实现对话，并翻译文字、�
 | Gemma 3 4B Q4_K_M   | 2.49 GB | 851 MB | 支持   | 128K  |
 | Gemma 4 E2B Q4_0    | 2.84 GB | 557 MB | 支持   | 128K  |
 | Gemma 4 E4B Q4_0    | 4.59 GB | 560 MB | 支持   | 128K  |
+| Phi-4-mini Q4_K_M   | 2.49 GB | 无      | 不支持  | 128K  |
+| Phi-4-mini Q5_K_M   | 2.85 GB | 无      | 不支持  | 128K  |
 | LFM2.5-1.2B Q4_K_M  | 731 MB  | 无      | 不支持  | 32K   |
 | LFM3-1.7B Q4_K_M    | 1.10 GB | 无      | 不支持  | 256K  |
 | LFM2.5-VL-1.6B Q4_K_M | 731 MB | 583 MB | 支持   | 32K   |
@@ -79,6 +74,8 @@ GPTAnywhere 在手机上使用端侧大模型实现对话，并翻译文字、�
 | Gemma 3 4B | llama.cpp | 同上 | 同上 |
 | Gemma 4 E2B | llama.cpp | 同上 | 同上 |
 | Gemma 4 E4B | llama.cpp | 同上 | 同上 |
+| Phi-4-mini Q4_K_M | llama.cpp | 同上 | 同上 |
+| Phi-4-mini Q5_K_M | llama.cpp | 同上 | 同上 |
 | LFM2.5-1.2B | llama.cpp | 同上 | 同上 |
 | LFM3-1.7B | llama.cpp | 同上 | 同上 |
 | LFM2.5-VL-1.6B | llama.cpp | 同上 | 同上 |
@@ -162,7 +159,7 @@ Galaxy S21（8GB 内存，机型 SM-G991U，Android 13）。内存为 6GB 或更
 
 文本模型
 
-- 可选：Qwen3-1.7B（1.28 GB）、Qwen3.5-0.8B（580 MB）、Qwen3.5-2B（1.40 GB）、Qwen3.5-4B（3.01 GB）、Gemma 3 1B（806 MB）、Gemma 3 4B（2.49 GB）、Gemma 4 E2B（2.84 GB）、LFM2.5-1.2B（731 MB）、LFM2.5-VL-1.6B（731 MB）、LFM3-1.7B（1.10 GB）、MiniCPM-V 4.7 1B（672 MB）、MiniCPM5-1B（688 MB）、MiniCPM5-2B（1.56 GB）
+- 可选：Qwen3-1.7B（1.28 GB）、Qwen3.5-0.8B（580 MB）、Qwen3.5-2B（1.40 GB）、Qwen3.5-4B（3.01 GB）、Gemma 3 1B（806 MB）、Gemma 3 4B（2.49 GB）、Gemma 4 E2B（2.84 GB）、Phi-4-mini Q4_K_M（2.49 GB）、Phi-4-mini Q5_K_M（2.85 GB）、LFM2.5-1.2B（731 MB）、LFM2.5-VL-1.6B（731 MB）、LFM3-1.7B（1.10 GB）、MiniCPM-V 4.7 1B（672 MB）、MiniCPM5-1B（688 MB）、MiniCPM5-2B（1.56 GB）
 - 不可选：Gemma 4 E4B（4.59 GB）
 
 语音模型
@@ -182,6 +179,8 @@ Token 速度
 | Gemma 3 1B Q4_K_M | 约 37–40 token/s | 约 23–24 token/s |
 | Gemma 3 4B Q4_K_M | 约 9–10 token/s | 约 5–6 token/s |
 | Gemma 4 E2B Q4_0 | 约 13–15 token/s | 约 9 token/s |
+| Phi-4-mini Q4_K_M | 约 9 token/s | 约 6 token/s |
+| Phi-4-mini Q5_K_M | 约 7 token/s | 约 5 token/s |
 | LFM2.5-1.2B Q4_K_M | 约 35 token/s | 约 23–26 token/s |
 | LFM2.5-VL-1.6B Q4_K_M | 约 33 token/s | 约 23 token/s |
 | LFM3-1.7B Q4_K_M | 约 21–22 token/s | 约 14 token/s |
@@ -194,7 +193,7 @@ iPhone 14（6GB 内存，iOS 26.6.2）。
 
 文本模型
 
-- 可选：Qwen3-1.7B（1.28 GB）、Qwen3.5-0.8B（580 MB）、Qwen3.5-2B（1.40 GB）、Gemma 3 1B（806 MB）、Gemma 3 4B（2.49 GB）、Gemma 4 E2B（2.84 GB）、LFM2.5-1.2B（731 MB）、LFM2.5-VL-1.6B（731 MB）、LFM3-1.7B（1.10 GB）、MiniCPM-V 4.7 1B（672 MB）、MiniCPM5-1B（688 MB）、MiniCPM5-2B（1.56 GB）
+- 可选：Qwen3-1.7B（1.28 GB）、Qwen3.5-0.8B（580 MB）、Qwen3.5-2B（1.40 GB）、Gemma 3 1B（806 MB）、Gemma 3 4B（2.49 GB）、Gemma 4 E2B（2.84 GB）、Phi-4-mini Q4_K_M（2.49 GB）、Phi-4-mini Q5_K_M（2.85 GB）、LFM2.5-1.2B（731 MB）、LFM2.5-VL-1.6B（731 MB）、LFM3-1.7B（1.10 GB）、MiniCPM-V 4.7 1B（672 MB）、MiniCPM5-1B（688 MB）、MiniCPM5-2B（1.56 GB）
 - 不可选：Qwen3.5-4B（3.01 GB）、Gemma 4 E4B（4.59 GB）
 
 语音模型
@@ -221,4 +220,4 @@ iPhone 14（6GB 内存，iOS 26.6.2）。
 
 总结
 
-生成速度大约 20 token/s 或以上时，使用体验开始感觉不错。以上速度来自 2021 年的 Galaxy S21 和 2022 年的 iPhone 14。近三年的主流 Android 手机从 8 GB 起。iPhone 15 Pro 和 iPhone 16 全系是 8 GB，iPhone 17 / 18 是 8 GB，iPhone 17 Pro 和 iPhone 18 Pro 是 12 GB。同时这些手机的处理器也更快，提供更强的推理能力。GPTAnywhere 会更顺畅的运行。
+生成速度大约 25 token/s 或以上时，使用体验开始感觉不错。以上速度来自 2021 年的 Galaxy S21 和 2022 年的 iPhone 14。近三年的主流 Android 手机从 8 GB 起。iPhone 15 Pro 和 iPhone 16 全系是 8 GB，iPhone 17 / 18 是 8 GB，iPhone 17 Pro 和 iPhone 18 Pro 是 12 GB。同时这些手机的处理器也更快，提供更强的推理能力。GPTAnywhere 会更顺畅的运行。

@@ -51,10 +51,7 @@ void main() {
       TextModelChoice.qwen35_4b.allowedWith(6 * 1024 * 1024 * 1024),
       isFalse,
     );
-    expect(
-      TextModelChoice.qwen35_4b.allowedWith(qwen35_4bMinBytes),
-      isTrue,
-    );
+    expect(TextModelChoice.qwen35_4b.allowedWith(qwen35_4bMinBytes), isTrue);
     expect(TextModelChoice.qwen35_4b.allowedWith(null), isFalse);
     expect(
       resolveTextModel(TextModelChoice.qwen35_4b, 6 * 1024 * 1024 * 1024),
@@ -80,6 +77,22 @@ void main() {
       resolveTextModel(TextModelChoice.gemma3_4b, gemma4E4bMinBytes - 1),
       TextModelChoice.gemma3_4b,
     );
+    expect(
+      TextModelChoice.phi4Mini.allowedWith(6 * 1024 * 1024 * 1024),
+      isTrue,
+    );
+    expect(
+      resolveTextModel(TextModelChoice.phi4Mini, 6 * 1024 * 1024 * 1024),
+      TextModelChoice.phi4Mini,
+    );
+    expect(
+      TextModelChoice.phi4MiniQ5.allowedWith(6 * 1024 * 1024 * 1024),
+      isTrue,
+    );
+    expect(
+      resolveTextModel(TextModelChoice.phi4MiniQ5, 6 * 1024 * 1024 * 1024),
+      TextModelChoice.phi4MiniQ5,
+    );
   });
 
   testWidgets('downloaded model shows its size and the others offer download', (
@@ -93,7 +106,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('4 B, downloaded'), findsOneWidget);
-    expect(find.text('Download'), findsNWidgets(12));
+    expect(find.text('Download'), findsNWidgets(14));
     expect(find.text('LFM2.5-1.2B'), findsOneWidget);
     expect(find.text('LFM3-1.7B'), findsOneWidget);
     expect(find.text('LFM2.5-VL-1.6B'), findsOneWidget);
@@ -104,6 +117,8 @@ void main() {
     expect(find.text('Gemma 3 4B'), findsOneWidget);
     expect(find.text('Gemma 4 E2B'), findsOneWidget);
     expect(find.text('Gemma 4 E4B'), findsOneWidget);
+    expect(find.text('Phi-4-mini Q4_K_M'), findsOneWidget);
+    expect(find.text('Phi-4-mini Q5_K_M'), findsOneWidget);
     final gemma3 = tester.widget<RadioListTile<TextModelChoice>>(
       find.widgetWithText(RadioListTile<TextModelChoice>, 'Gemma 3 4B'),
     );
@@ -150,6 +165,14 @@ void main() {
       find.widgetWithText(RadioListTile<TextModelChoice>, 'Gemma 4 E2B'),
     );
     expect(e2b.enabled, isTrue);
+    final phi = tester.widget<RadioListTile<TextModelChoice>>(
+      find.widgetWithText(RadioListTile<TextModelChoice>, 'Phi-4-mini Q4_K_M'),
+    );
+    expect(phi.enabled, isTrue);
+    final phiQ5 = tester.widget<RadioListTile<TextModelChoice>>(
+      find.widgetWithText(RadioListTile<TextModelChoice>, 'Phi-4-mini Q5_K_M'),
+    );
+    expect(phiQ5.enabled, isTrue);
 
     await tester.tap(find.text('Qwen3.5-4B'));
     await tester.pump();
@@ -167,7 +190,7 @@ void main() {
       find.widgetWithText(RadioListTile<TextModelChoice>, 'Qwen3.5-4B'),
     );
     expect(tile.enabled, isTrue);
-    expect(find.text('Download'), findsNWidgets(14));
+    expect(find.text('Download'), findsNWidgets(16));
 
     await tester.tap(find.text('Qwen3.5-4B'));
     await tester.pump();

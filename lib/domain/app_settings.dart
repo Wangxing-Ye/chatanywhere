@@ -20,6 +20,8 @@ enum TextModelChoice {
   gemma3_4b('gemma-3-4b-it-q4-k-m', 'Gemma 3 4B', 0),
   gemma4E2b('gemma-4-e2b-it-q4-0', 'Gemma 4 E2B', 0),
   gemma4E4b('gemma-4-e4b-it-q4-0', 'Gemma 4 E4B', gemma4E4bMinBytes),
+  phi4Mini('phi-4-mini-instruct-q4-k-m', 'Phi-4-mini Q4_K_M', 0),
+  phi4MiniQ5('phi-4-mini-instruct-q5-k-m', 'Phi-4-mini Q5_K_M', 0),
   lfm25_1_2b('lfm2.5-1.2b-instruct-q4-k-m', 'LFM2.5-1.2B', 0),
   lfm25Vl1_6b('lfm2.5-vl-1.6b-q4-k-m', 'LFM2.5-VL-1.6B', 0),
   lfm3_1_7b('lfm3-1.7b-q4-k-m', 'LFM3-1.7B', 0),

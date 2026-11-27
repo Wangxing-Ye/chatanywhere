@@ -124,6 +124,28 @@ void main() {
     expect(catalog['minicpm5-1b-q4-k-m']!.sizeBytes, 688065920);
     expect(catalog['minicpm5-2b-q4-k-m']!.vision, isNull);
     expect(catalog['minicpm5-2b-q4-k-m']!.sizeBytes, 1561318368);
+    final phi = catalog['phi-4-mini-instruct-q4-k-m']!;
+    expect(phi.vision, isNull);
+    expect(phi.sizeBytes, 2491874688);
+    expect(
+      phi.sha256,
+      '01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2',
+    );
+    expect(
+      phi.downloadUrl,
+      'https://huggingface.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF/resolve/main/microsoft_Phi-4-mini-instruct-Q4_K_M.gguf',
+    );
+    final phiQ5 = catalog['phi-4-mini-instruct-q5-k-m']!;
+    expect(phiQ5.vision, isNull);
+    expect(phiQ5.sizeBytes, 2848128384);
+    expect(
+      phiQ5.sha256,
+      '840ad85cff01e41701e2b2a3826016916f8e51242c8f25d62e59fa7eb93acbc5',
+    );
+    expect(
+      phiQ5.downloadUrl,
+      'https://huggingface.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF/resolve/main/microsoft_Phi-4-mini-instruct-Q5_K_M.gguf',
+    );
   });
 
   test('a download continues into that model\'s vision file', () async {
