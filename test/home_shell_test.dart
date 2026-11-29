@@ -3,18 +3,18 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gptanywhere/app/app_scope.dart';
-import 'package:gptanywhere/app/home_shell.dart';
-import 'package:gptanywhere/data/memory_settings_store.dart';
-import 'package:gptanywhere/domain/app_settings.dart';
-import 'package:gptanywhere/domain/engines.dart';
-import 'package:gptanywhere/domain/photo_source.dart';
-import 'package:gptanywhere/domain/voice_capture.dart';
-import 'package:gptanywhere/services/asr_models.dart';
-import 'package:gptanywhere/main.dart';
-import 'package:gptanywhere/services/model_catalog.dart';
-import 'package:gptanywhere/services/model_manager.dart';
-import 'package:gptanywhere/services/model_transport.dart';
+import 'package:chatanywhere/app/app_scope.dart';
+import 'package:chatanywhere/app/home_shell.dart';
+import 'package:chatanywhere/data/memory_settings_store.dart';
+import 'package:chatanywhere/domain/app_settings.dart';
+import 'package:chatanywhere/domain/engines.dart';
+import 'package:chatanywhere/domain/photo_source.dart';
+import 'package:chatanywhere/domain/voice_capture.dart';
+import 'package:chatanywhere/services/asr_models.dart';
+import 'package:chatanywhere/main.dart';
+import 'package:chatanywhere/services/model_catalog.dart';
+import 'package:chatanywhere/services/model_manager.dart';
+import 'package:chatanywhere/services/model_transport.dart';
 
 void main() {
   late Directory root;
@@ -27,8 +27,8 @@ void main() {
     if (await root.exists()) await root.delete(recursive: true);
   });
 
-  TranslateAnywhereApp harness(SettingsStore settings, {Key? key}) {
-    return TranslateAnywhereApp(
+  ChatAnywhereApp harness(SettingsStore settings, {Key? key}) {
+    return ChatAnywhereApp(
       key: key,
       settings: settings,
       models: ModelManager(
@@ -63,7 +63,7 @@ void main() {
   ) async {
     await show(tester, harness(MemorySettingsStore()));
 
-    expect(find.text('GPTAnywhere'), findsOneWidget);
+    expect(find.text('ChatAnywhere'), findsOneWidget);
     final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
     expect(
       bar.destinations.whereType<NavigationDestination>().map(
@@ -247,7 +247,7 @@ void main() {
         ),
       ),
     );
-    expect(find.text('GPTAnywhere'), findsOneWidget);
+    expect(find.text('ChatAnywhere'), findsOneWidget);
   });
 
   testWidgets('interface language defaults to English and can switch', (
@@ -257,7 +257,7 @@ void main() {
     await show(tester, harness(store));
 
     expect((await store.load()).interfaceLanguage, InterfaceLanguage.english);
-    expect(find.text('GPTAnywhere'), findsOneWidget);
+    expect(find.text('ChatAnywhere'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Settings'));
     await tester.pump();
@@ -286,7 +286,7 @@ void main() {
 
     Navigator.of(tester.element(find.text('语言'))).pop();
     await tester.pump();
-    expect(find.text('GPTAnywhere'), findsOneWidget);
+    expect(find.text('ChatAnywhere'), findsOneWidget);
     expect(find.text('文字'), findsWidgets);
   });
 

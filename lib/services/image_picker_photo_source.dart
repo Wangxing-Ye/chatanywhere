@@ -14,7 +14,7 @@ class ImagePickerPhotoSource implements PhotoSource {
   final ImagePicker _picker;
   final MethodChannel _camera;
 
-  static const _cameraChannel = 'dev.local.gptanywhere/camera';
+  static const _cameraChannel = 'dev.local.chatanywhere/camera';
 
   @override
   Future<Uint8List?> pickFromGallery() => _pick(ImageSource.gallery);

@@ -15,8 +15,8 @@ class PlatformLlamaRunner implements LlamaRunner {
     );
   }
 
-  static const _methodName = 'dev.local.gptanywhere/llama';
-  static const _eventName = 'dev.local.gptanywhere/llama_events';
+  static const _methodName = 'dev.local.chatanywhere/llama';
+  static const _eventName = 'dev.local.chatanywhere/llama_events';
 
   final MethodChannel _methods;
   final EventChannel _events;

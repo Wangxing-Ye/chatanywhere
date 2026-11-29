@@ -27,7 +27,7 @@ class PlatformDeviceMemory extends DeviceMemory {
   PlatformDeviceMemory({MethodChannel? channel})
     : _channel = channel ?? const MethodChannel(_name);
 
-  static const _name = 'dev.local.gptanywhere/device';
+  static const _name = 'dev.local.chatanywhere/device';
   final MethodChannel _channel;
 
   @override

@@ -1,4 +1,4 @@
-# GPTAnywhere 产品需求
+# ChatAnywhere 产品需求
 
 模型、语言覆盖和设备性能必须经过技术验证后才能锁定。
 
@@ -6,13 +6,13 @@
 
 | 用途 | 英文 | 中文 |
 | --- | --- | --- |
-| 应用名 | GPTAnywhere | GPTAnywhere |
+| 应用名 | ChatAnywhere | ChatAnywhere |
 | 副标题 | Offline Chat, Text, Photo & Voice Translator | 离线对话，以及文字、图片与语音翻译 |
 | 宣传语 | Chat and translate anywhere. Even offline. | 随处对话、翻译，无需联网。 |
 
-界面名称是 GPTAnywhere，中文界面也显示这个名字。没有免费版和 Pro，不做购买、订阅或广告。启动页和关于页展示应用名；宣传语只用于首次引导和介绍页。商店字段按平台长度截取，不把完整副标题硬塞进受限字段。宣传语对应模型准备完成后的离线能力。首次启动必须说明模型准备步骤。
+界面名称是 ChatAnywhere，中文界面也显示这个名字。没有免费版和 Pro，不做购买、订阅或广告。启动页和关于页展示应用名；宣传语只用于首次引导和介绍页。商店字段按平台长度截取，不把完整副标题硬塞进受限字段。宣传语对应模型准备完成后的离线能力。首次启动必须说明模型准备步骤。
 
-内部工程名 `translateanywhere`。Android 包名和 iOS Bundle ID 都是 `dev.local.gptanywhere`。这是本地标识，不是商店包名，也不从上架前未确认的域名推导。正式上架前另做名称可用性检查。本次未做商标、域名和商店重名核查。
+内部工程名 `chatanywhere`。Android 包名和 iOS Bundle ID 都是 `dev.local.chatanywhere`。这是本地标识，不是商店包名，也不从上架前未确认的域名推导。正式上架前另做名称可用性检查。本次未做商标、域名和商店重名核查。
 
 ## 目标与边界
 

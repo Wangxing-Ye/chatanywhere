@@ -469,8 +469,8 @@ class PlatformTarExtractor implements TarExtractor {
     : _channel = channel ?? const MethodChannel(_channelName),
       _events = events ?? const EventChannel(_eventName);
 
-  static const _channelName = 'dev.local.gptanywhere/asr';
-  static const _eventName = 'dev.local.gptanywhere/asr_extract';
+  static const _channelName = 'dev.local.chatanywhere/asr';
+  static const _eventName = 'dev.local.chatanywhere/asr_extract';
   final MethodChannel _channel;
   final EventChannel _events;
 

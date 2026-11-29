@@ -23,7 +23,7 @@ import UIKit
     let messenger = engineBridge.pluginRegistry.registrar(forPlugin: "LlamaBridge")!.messenger()
 
     let text = FlutterMethodChannel(
-      name: "dev.local.gptanywhere/llama",
+      name: "dev.local.chatanywhere/llama",
       binaryMessenger: messenger
     )
     text.setMethodCallHandler { [weak self] call, result in
@@ -48,12 +48,12 @@ import UIKit
       }
     }
     FlutterEventChannel(
-      name: "dev.local.gptanywhere/llama_events",
+      name: "dev.local.chatanywhere/llama_events",
       binaryMessenger: messenger
     ).setStreamHandler(textEvents)
 
     let device = FlutterMethodChannel(
-      name: "dev.local.gptanywhere/device",
+      name: "dev.local.chatanywhere/device",
       binaryMessenger: messenger
     )
     device.setMethodCallHandler { call, result in
@@ -65,7 +65,7 @@ import UIKit
     }
 
     let speech = FlutterMethodChannel(
-      name: "dev.local.gptanywhere/asr",
+      name: "dev.local.chatanywhere/asr",
       binaryMessenger: messenger
     )
     speech.setMethodCallHandler { [weak self] call, result in
@@ -113,16 +113,16 @@ import UIKit
       }
     }
     FlutterEventChannel(
-      name: "dev.local.gptanywhere/asr_events",
+      name: "dev.local.chatanywhere/asr_events",
       binaryMessenger: messenger
     ).setStreamHandler(speechEvents)
     FlutterEventChannel(
-      name: "dev.local.gptanywhere/asr_extract",
+      name: "dev.local.chatanywhere/asr_extract",
       binaryMessenger: messenger
     ).setStreamHandler(extractEvents)
 
     let voiceChannel = FlutterMethodChannel(
-      name: "dev.local.gptanywhere/voice",
+      name: "dev.local.chatanywhere/voice",
       binaryMessenger: messenger
     )
     voiceChannel.setMethodCallHandler { [weak self] call, result in
@@ -159,7 +159,7 @@ import UIKit
       }
     }
     FlutterEventChannel(
-      name: "dev.local.gptanywhere/voice_events",
+      name: "dev.local.chatanywhere/voice_events",
       binaryMessenger: messenger
     ).setStreamHandler(voice)
   }

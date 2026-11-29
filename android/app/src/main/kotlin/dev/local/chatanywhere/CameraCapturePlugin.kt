@@ -1,4 +1,4 @@
-package dev.local.gptanywhere
+package dev.local.chatanywhere
 
 import android.Manifest
 import android.app.Activity
@@ -287,7 +287,7 @@ class CameraCapturePlugin :
     }
 
     companion object {
-        private const val CHANNEL = "dev.local.gptanywhere/camera"
+        private const val CHANNEL = "dev.local.chatanywhere/camera"
         private const val REQUEST_CAMERA = 4811
         private const val REQUEST_PERMISSION = 4812
         private const val MAX_SIDE = 1600

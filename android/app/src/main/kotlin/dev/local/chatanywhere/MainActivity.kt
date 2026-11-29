@@ -1,4 +1,4 @@
-package dev.local.gptanywhere
+package dev.local.chatanywhere
 
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -30,6 +30,6 @@ class MainActivity : FlutterActivity() {
     }
 
     companion object {
-        private const val DEVICE = "dev.local.gptanywhere/device"
+        private const val DEVICE = "dev.local.chatanywhere/device"
     }
 }

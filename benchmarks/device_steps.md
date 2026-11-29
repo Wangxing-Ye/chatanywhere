@@ -20,7 +20,7 @@ export PATH="/Users/user/git/flutter/bin:$JAVA_HOME/bin:$ANDROID_HOME/platform-t
 1. `adb devices` 确认序列号。
 2. 运行 `benchmarks/run_p0_engines.sh`。脚本把二进制和权重大推进 `/data/local/tmp/ta`，再拉回日志。只重跑 SenseVoice 和中文朗读时用 `benchmarks/run_sherpa_device.sh`。sherpa 的 Android 程序先用 `native/asr/build_sherpa_android.sh` 编译，不要换回 Termux 预编译包。
 3. `flutter build apk --debug` 后 `adb install -r build/app/outputs/flutter-apk/app-debug.apk`。
-4. 启动 `dev.local.gptanywhere/.MainActivity`，在 logcat 里找 `P0_OCR_RESULT`。
+4. 启动 `dev.local.chatanywhere/.MainActivity`，在 logcat 里找 `P0_OCR_RESULT`。
 5. 日志在 `benchmarks/results/`，该目录不入库。
 
 未做：飞行模式、连续 15 分钟发热、100 句质量集、第二次进程之外的真正热启动。
@@ -37,7 +37,7 @@ export PATH="/Users/user/git/flutter/bin:$JAVA_HOME/bin:$ANDROID_HOME/platform-t
 
 手机重新出现后：
 
-1. 打开 GPTAnywhere，进入「图片」。
+1. 打开 ChatAnywhere，进入「图片」。
 2. 点「相册」选一张清晰的中文或英文图片，或点「拍照」。
 3. 确认识别文字来自这张图，译文出现在下方。需要时向上滑动。模型未就绪时只保留识别文字。
 4. 点「取消」后立刻再识别另一张，确认上一张的译文不会盖住新结果。
@@ -50,7 +50,7 @@ export PATH="/Users/user/git/flutter/bin:$JAVA_HOME/bin:$ANDROID_HOME/platform-t
 
 手机重新出现后：
 
-1. 打开 GPTAnywhere，进入「语音」。文字模型未就绪时，先在「文字」页下载。
+1. 打开 ChatAnywhere，进入「语音」。文字模型未就绪时，先在「文字」页下载。
 2. 点「下载听写模型」。缺省是 SenseVoice。下载完成前不要开始录音。
 3. 点「录音」，说一句中文或英文，最长 30 秒，再点「停止」。确认听到的文字可以改，译文出现在下方。
 4. 也可以点「选择音频」导入不超过 60 秒的文件。超过 60 秒应提示还不分段。

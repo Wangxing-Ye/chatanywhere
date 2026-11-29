@@ -1,4 +1,4 @@
-package dev.local.gptanywhere
+package dev.local.chatanywhere
 
 import android.util.Log
 import io.flutter.embedding.android.FlutterActivity
@@ -277,9 +277,9 @@ class AsrBridge(
     }
 
     companion object {
-        private const val METHOD = "dev.local.gptanywhere/asr"
-        private const val EVENTS = "dev.local.gptanywhere/asr_events"
-        private const val EXTRACT_EVENTS = "dev.local.gptanywhere/asr_extract"
+        private const val METHOD = "dev.local.chatanywhere/asr"
+        private const val EVENTS = "dev.local.chatanywhere/asr_events"
+        private const val EXTRACT_EVENTS = "dev.local.chatanywhere/asr_extract"
         private const val TAG = "AsrBridge"
         private val extractGate = Any()
     }

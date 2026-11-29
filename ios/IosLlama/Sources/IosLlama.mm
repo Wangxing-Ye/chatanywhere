@@ -25,7 +25,7 @@ int llama_cli(int argc, char **argv);
   self = [super init];
   if (self) {
     _queue = dispatch_queue_create(
-        "dev.local.gptanywhere.llama", DISPATCH_QUEUE_SERIAL);
+        "dev.local.chatanywhere.llama", DISPATCH_QUEUE_SERIAL);
   }
   return self;
 }

@@ -4,18 +4,18 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gptanywhere/app/app_scope.dart';
-import 'package:gptanywhere/data/memory_settings_store.dart';
-import 'package:gptanywhere/domain/app_settings.dart';
-import 'package:gptanywhere/domain/engines.dart';
-import 'package:gptanywhere/domain/photo_source.dart';
-import 'package:gptanywhere/domain/voice_capture.dart';
-import 'package:gptanywhere/features/translate/text_entry_page.dart';
-import 'package:gptanywhere/features/translate/voice_entry_page.dart';
-import 'package:gptanywhere/services/asr_models.dart';
-import 'package:gptanywhere/services/model_catalog.dart';
-import 'package:gptanywhere/services/model_manager.dart';
-import 'package:gptanywhere/services/model_transport.dart';
+import 'package:chatanywhere/app/app_scope.dart';
+import 'package:chatanywhere/data/memory_settings_store.dart';
+import 'package:chatanywhere/domain/app_settings.dart';
+import 'package:chatanywhere/domain/engines.dart';
+import 'package:chatanywhere/domain/photo_source.dart';
+import 'package:chatanywhere/domain/voice_capture.dart';
+import 'package:chatanywhere/features/translate/text_entry_page.dart';
+import 'package:chatanywhere/features/translate/voice_entry_page.dart';
+import 'package:chatanywhere/services/asr_models.dart';
+import 'package:chatanywhere/services/model_catalog.dart';
+import 'package:chatanywhere/services/model_manager.dart';
+import 'package:chatanywhere/services/model_transport.dart';
 
 void main() {
   testWidgets('text translate stays disabled until the source has words', (

@@ -1,10 +1,10 @@
-# GPTAnywhere
+# ChatAnywhere
 
 [中文](README.zh-CN.md)
 
 ## Overview
 
-GPTAnywhere uses on-device large language models on a phone for conversation, and for translating text, photos, and speech. After a model is downloaded to the phone, it works offline. Use is not charged per token. The original text, pictures, recordings, and results are not uploaded. It does not need a network connection, and it is meant for free use and privacy.
+ChatAnywhere uses on-device large language models on a phone for conversation, and for translating text, photos, and speech. After a model is downloaded to the phone, it works offline. Use is not charged per token. The original text, pictures, recordings, and results are not uploaded. It does not need a network connection, and it is meant for free use and privacy.
 
 ![Chat](docs/screenshots/chat.jpg)![Chat story](docs/screenshots/chat-story.jpg)![Voice translation](docs/screenshots/voice.jpg)
 
@@ -62,7 +62,7 @@ Text in pictures is recognized with ML Kit Text Recognition. It supports more th
 
 Languages: the interface and app logic use Flutter 3.41.6 (Dart 3.11.4) or newer. The Android bridge uses Kotlin. The iOS bridge uses Swift and Objective-C++. The text and speech inference libraries are C/C++.
 
-Text models share one call path. Dart's `LlamaTranslationEngine` and `LlamaChatEngine` pass the model file to the native layer on the channel `dev.local.gptanywhere/llama`.
+Text models share one call path. Dart's `LlamaTranslationEngine` and `LlamaChatEngine` pass the model file to the native layer on the channel `dev.local.chatanywhere/llama`.
 
 | Text model | Module | Android | iOS |
 | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ Text models share one call path. Dart's `LlamaTranslationEngine` and `LlamaChatE
 
 Changing the model only changes its GGUF file.
 
-Speech models use one of two native programs, chosen by the engine. Dart's `PlatformSpeechEngine` sends the engine name and model path on the channel `dev.local.gptanywhere/asr`.
+Speech models use one of two native programs, chosen by the engine. Dart's `PlatformSpeechEngine` sends the engine name and model path on the channel `dev.local.chatanywhere/asr`.
 
 | Speech model | Module | Android | iOS |
 | --- | --- | --- | --- |
@@ -105,7 +105,7 @@ Requires JDK 17 or 21, Flutter, the Android SDK and NDK, and Xcode.
 
 ```sh
 git clone <repository-url>
-cd translateanywhere
+cd chatanywhere
 flutter pub get
 ```
 
@@ -141,8 +141,8 @@ Android debug:
 adb devices -l
 flutter build apk --debug --target-platform android-arm64
 adb -s <device-id> install -r build/app/outputs/flutter-apk/app-debug.apk
-adb -s <device-id> shell am force-stop dev.local.gptanywhere
-adb -s <device-id> shell am start -n dev.local.gptanywhere/.MainActivity
+adb -s <device-id> shell am force-stop dev.local.chatanywhere
+adb -s <device-id> shell am start -n dev.local.chatanywhere/.MainActivity
 ```
 
 iOS debug: the app must be signed before it can be built and installed. Open `ios/Runner.xcworkspace` in Xcode, and turn on Developer Mode on the iPhone. After installation, trust this developer app in Settings → General → VPN & Device Management. Otherwise the system blocks the app when it is opened.
@@ -220,4 +220,4 @@ Token speed with the same parameters.
 
 Summary
 
-A generation speed of about 25 token/s or above is where the experience starts to feel good. These results are from a 2021 Galaxy S21 and a 2022 iPhone 14. Mainstream Android phones from the last three years start at 8 GB. iPhone 15 Pro and the iPhone 16 models have 8 GB. iPhone 17 / 18 have 8 GB, and iPhone 17 Pro and iPhone 18 Pro have 12 GB. Their processors are also faster and provide stronger inference. GPTAnywhere runs more smoothly on them.
+A generation speed of about 25 token/s or above is where the experience starts to feel good. These results are from a 2021 Galaxy S21 and a 2022 iPhone 14. Mainstream Android phones from the last three years start at 8 GB. iPhone 15 Pro and the iPhone 16 models have 8 GB. iPhone 17 / 18 have 8 GB, and iPhone 17 Pro and iPhone 18 Pro have 12 GB. Their processors are also faster and provide stronger inference. ChatAnywhere runs more smoothly on them.

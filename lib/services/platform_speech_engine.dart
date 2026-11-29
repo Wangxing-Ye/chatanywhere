@@ -17,8 +17,8 @@ class PlatformSpeechEngine implements SpeechEngine {
     );
   }
 
-  static const _methodName = 'dev.local.gptanywhere/asr';
-  static const _eventName = 'dev.local.gptanywhere/asr_events';
+  static const _methodName = 'dev.local.chatanywhere/asr';
+  static const _eventName = 'dev.local.chatanywhere/asr_events';
 
   final MethodChannel _methods;
   final EventChannel _events;

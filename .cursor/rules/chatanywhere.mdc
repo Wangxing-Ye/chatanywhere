@@ -1,11 +1,11 @@
 ---
-description: GPTAnywhere 的产品边界、离线推理和阶段验收约束
+description: ChatAnywhere 的产品边界、离线推理和阶段验收约束
 alwaysApply: true
 ---
 
-# GPTAnywhere
+# ChatAnywhere
 
-产品名称为 GPTAnywhere，中文界面也显示这个名字。没有免费版和 Pro。产品范围以 `docs/PRD.md` 为准。
+产品名称为 ChatAnywhere，中文界面也显示这个名字。没有免费版和 Pro。产品范围以 `docs/PRD.md` 为准。
 
 - 一次只完成一个可验收任务。未达到出口条件时，不把该阶段标成完成。未执行的实机测试写「未执行」。
 - 页面只通过领域接口调用引擎，不直接管理原生模型生命周期。

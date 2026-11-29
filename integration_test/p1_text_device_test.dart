@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:gptanywhere/main.dart' as app;
+import 'package:chatanywhere/main.dart' as app;
 
 /// On-device text translation. Before launching, place the verified Qwen file at
-/// /sdcard/Android/data/dev.local.gptanywhere/files/qwen3-1.7b-q4-k-m.gguf.
+/// /sdcard/Android/data/dev.local.chatanywhere/files/qwen3-1.7b-q4-k-m.gguf.
 /// The test copies it into the app support directory and then uses the real engine.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -97,7 +97,7 @@ Future<void> _stageModel() async {
   final dest = File('${dir.path}/$_modelName');
   if (await dest.exists() && await dest.length() == _modelBytes) return;
   final external = File(
-    '/storage/emulated/0/Android/data/dev.local.gptanywhere/files/$_modelName',
+    '/storage/emulated/0/Android/data/dev.local.chatanywhere/files/$_modelName',
   );
   if (!await external.exists()) {
     fail('model file is missing at ${external.path}');

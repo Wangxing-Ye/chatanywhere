@@ -189,7 +189,7 @@ bool extractTarBz2(
   self = [super init];
   if (self) {
     _queue = dispatch_queue_create(
-        "dev.local.gptanywhere.sherpa", DISPATCH_QUEUE_SERIAL);
+        "dev.local.chatanywhere.sherpa", DISPATCH_QUEUE_SERIAL);
   }
   return self;
 }

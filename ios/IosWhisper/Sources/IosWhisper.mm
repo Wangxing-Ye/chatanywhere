@@ -93,7 +93,7 @@ bool loadPcm16(NSString *path, std::vector<float> &samples) {
   self = [super init];
   if (self) {
     _queue = dispatch_queue_create(
-        "dev.local.gptanywhere.whisper", DISPATCH_QUEUE_SERIAL);
+        "dev.local.chatanywhere.whisper", DISPATCH_QUEUE_SERIAL);
     _stop.store(false);
   }
   return self;

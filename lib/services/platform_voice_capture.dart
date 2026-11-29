@@ -16,8 +16,8 @@ class PlatformVoiceCapture implements VoiceCapture {
     );
   }
 
-  static const _methodName = 'dev.local.gptanywhere/voice';
-  static const _eventName = 'dev.local.gptanywhere/voice_events';
+  static const _methodName = 'dev.local.chatanywhere/voice';
+  static const _eventName = 'dev.local.chatanywhere/voice_events';
   static const recordingLimitMs = 30000;
   static const importLimitMs = 60000;
 

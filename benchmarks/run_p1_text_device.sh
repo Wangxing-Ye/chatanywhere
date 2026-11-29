@@ -7,7 +7,7 @@ OUT="$ROOT/benchmarks/results"
 DEV="${ANDROID_SERIAL:-89ed17e8}"
 WEIGHT="$ROOT/models/weights/Qwen3-1.7B-Q4_K_M.gguf"
 REMOTE_SRC=/data/local/tmp/ta/Qwen3-1.7B-Q4_K_M.gguf
-STAGED=/sdcard/Android/data/dev.local.gptanywhere/files/qwen3-1.7b-q4-k-m.gguf
+STAGED=/sdcard/Android/data/dev.local.chatanywhere/files/qwen3-1.7b-q4-k-m.gguf
 EXPECT=1282439264
 mkdir -p "$OUT"
 
@@ -26,7 +26,7 @@ if [ "$remote_size" != "$EXPECT" ]; then
   adb -s "$DEV" push "$WEIGHT" "$REMOTE_SRC"
 fi
 
-adb -s "$DEV" shell "mkdir -p /sdcard/Android/data/dev.local.gptanywhere/files"
+adb -s "$DEV" shell "mkdir -p /sdcard/Android/data/dev.local.chatanywhere/files"
 adb -s "$DEV" shell "cp $REMOTE_SRC $STAGED"
 staged_size=$(adb -s "$DEV" shell "wc -c < $STAGED" | tr -d '[:space:]')
 if [ "$staged_size" != "$EXPECT" ]; then

@@ -3,14 +3,14 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gptanywhere/domain/engines.dart';
-import 'package:gptanywhere/services/llama_cli_output.dart';
-import 'package:gptanywhere/services/llama_translation_engine.dart';
-import 'package:gptanywhere/services/model_catalog.dart';
-import 'package:gptanywhere/services/model_manager.dart';
-import 'package:gptanywhere/services/model_transport.dart';
-import 'package:gptanywhere/domain/translation_language.dart';
-import 'package:gptanywhere/services/translation_prompts.dart';
+import 'package:chatanywhere/domain/engines.dart';
+import 'package:chatanywhere/services/llama_cli_output.dart';
+import 'package:chatanywhere/services/llama_translation_engine.dart';
+import 'package:chatanywhere/services/model_catalog.dart';
+import 'package:chatanywhere/services/model_manager.dart';
+import 'package:chatanywhere/services/model_transport.dart';
+import 'package:chatanywhere/domain/translation_language.dart';
+import 'package:chatanywhere/services/translation_prompts.dart';
 
 void main() {
   test('chat transcript keeps the generated line', () {

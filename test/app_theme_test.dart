@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gptanywhere/app/app_theme.dart';
+import 'package:chatanywhere/app/app_theme.dart';
 
 void main() {
   test('bars use the blue primary and selection uses a light blue', () {
@@ -29,7 +29,7 @@ void main() {
       MaterialApp(
         theme: buildAppTheme(),
         home: Scaffold(
-          appBar: AppBar(title: const Text('GPTAnywhere')),
+          appBar: AppBar(title: const Text('ChatAnywhere')),
           bottomNavigationBar: NavigationBar(
             selectedIndex: 1,
             destinations: const [
@@ -63,7 +63,7 @@ void main() {
     expect(overlay.value.statusBarColor, appPrimary);
     expect(overlay.value.statusBarIconBrightness, Brightness.light);
 
-    final title = tester.element(find.text('GPTAnywhere'));
+    final title = tester.element(find.text('ChatAnywhere'));
     expect(DefaultTextStyle.of(title).style.color, appOnPrimary);
 
     final barTheme = NavigationBarTheme.of(

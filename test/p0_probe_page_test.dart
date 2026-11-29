@@ -2,8 +2,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gptanywhere/app/p0_probe_page.dart';
-import 'package:gptanywhere/domain/engines.dart';
+import 'package:chatanywhere/app/p0_probe_page.dart';
+import 'package:chatanywhere/domain/engines.dart';
 
 class _FakeOcrEngine implements OcrEngine {
   @override
@@ -48,7 +48,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('今天下午三点不见，不是五点。'), findsOneWidget);
-    expect(find.text('GPTAnywhere'), findsWidgets);
+    expect(find.text('ChatAnywhere'), findsWidgets);
   });
 
   test('unsupported script is an app failure', () async {

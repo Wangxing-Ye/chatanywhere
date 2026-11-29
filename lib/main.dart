@@ -41,7 +41,7 @@ Future<void> main() async {
   );
   final runner = PlatformLlamaRunner();
   runApp(
-    TranslateAnywhereApp(
+    ChatAnywhereApp(
       settings: SharedPreferencesSettingsStore(),
       models: models,
       translator: LlamaTranslationEngine(models: models, runner: runner),
@@ -68,8 +68,8 @@ Future<String?> _pickModelFile() async {
   return file?.path;
 }
 
-class TranslateAnywhereApp extends StatefulWidget {
-  const TranslateAnywhereApp({
+class ChatAnywhereApp extends StatefulWidget {
+  const ChatAnywhereApp({
     super.key,
     required this.settings,
     required this.models,
@@ -97,10 +97,10 @@ class TranslateAnywhereApp extends StatefulWidget {
   final DeviceMemory deviceMemory;
 
   @override
-  State<TranslateAnywhereApp> createState() => _TranslateAnywhereAppState();
+  State<ChatAnywhereApp> createState() => _ChatAnywhereAppState();
 }
 
-class _TranslateAnywhereAppState extends State<TranslateAnywhereApp> {
+class _ChatAnywhereAppState extends State<ChatAnywhereApp> {
   var _language = InterfaceLanguage.english;
 
   @override
@@ -111,7 +111,7 @@ class _TranslateAnywhereAppState extends State<TranslateAnywhereApp> {
   }
 
   @override
-  void didUpdateWidget(TranslateAnywhereApp oldWidget) {
+  void didUpdateWidget(ChatAnywhereApp oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!identical(oldWidget.settings, widget.settings)) {
       oldWidget.settings.revisions.removeListener(_loadLanguage);
@@ -149,7 +149,7 @@ class _TranslateAnywhereAppState extends State<TranslateAnywhereApp> {
       child: InterfaceScope(
         language: _language,
         child: MaterialApp(
-          title: 'GPTAnywhere',
+          title: 'ChatAnywhere',
           theme: buildAppTheme(),
           home: HomeShell(settings: widget.settings),
         ),

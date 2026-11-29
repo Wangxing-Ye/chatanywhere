@@ -1,10 +1,10 @@
-# GPTAnywhere
+# ChatAnywhere
 
 [English](README.md)
 
 ## 概要
 
-GPTAnywhere 在手机上使用端侧大模型实现对话，并翻译文字、图片和语音。模型下载到本机后可以离线使用，不按token付费，对话原文、图片、录音和结果也不会上传。无需联网、兼顾免费使用与隐私安全。
+ChatAnywhere 在手机上使用端侧大模型实现对话，并翻译文字、图片和语音。模型下载到本机后可以离线使用，不按token付费，对话原文、图片、录音和结果也不会上传。无需联网、兼顾免费使用与隐私安全。
 
 ![对话](docs/screenshots/chat.jpg)![对话故事](docs/screenshots/chat-story.jpg)![语音翻译](docs/screenshots/voice.jpg)
 
@@ -62,7 +62,7 @@ GPTAnywhere 在手机上使用端侧大模型实现对话，并翻译文字、�
 
 开发语言：界面和业务用 Flutter 3.41.6（Dart 3.11.4）及以上。Android 桥接用 Kotlin。iOS 桥接用 Swift 和 Objective-C++。文字和语音的推理库是 C/C++。
 
-文本模型都走同样的调用方式。Dart 的 `LlamaTranslationEngine` 和 `LlamaChatEngine` 经通道 `dev.local.gptanywhere/llama` 把模型文件交给原生层。
+文本模型都走同样的调用方式。Dart 的 `LlamaTranslationEngine` 和 `LlamaChatEngine` 经通道 `dev.local.chatanywhere/llama` 把模型文件交给原生层。
 
 | 文本模型 | 调用模块 | Android | iOS |
 | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ GPTAnywhere 在手机上使用端侧大模型实现对话，并翻译文字、�
 
 换模型只更换各自的 GGUF 文件。
 
-语音模型按所选引擎分两条原生程序。Dart 的 `PlatformSpeechEngine` 经通道 `dev.local.gptanywhere/asr` 传出引擎名和模型路径。
+语音模型按所选引擎分两条原生程序。Dart 的 `PlatformSpeechEngine` 经通道 `dev.local.chatanywhere/asr` 传出引擎名和模型路径。
 
 | 语音模型 | 调用模块 | Android | iOS |
 | --- | --- | --- | --- |
@@ -105,7 +105,7 @@ GPTAnywhere 在手机上使用端侧大模型实现对话，并翻译文字、�
 
 ```sh
 git clone <仓库地址>
-cd translateanywhere
+cd chatanywhere
 flutter pub get
 ```
 
@@ -141,8 +141,8 @@ Android 调试：
 adb devices -l
 flutter build apk --debug --target-platform android-arm64
 adb -s <设备号> install -r build/app/outputs/flutter-apk/app-debug.apk
-adb -s <设备号> shell am force-stop dev.local.gptanywhere
-adb -s <设备号> shell am start -n dev.local.gptanywhere/.MainActivity
+adb -s <设备号> shell am force-stop dev.local.chatanywhere
+adb -s <设备号> shell am start -n dev.local.chatanywhere/.MainActivity
 ```
 
 iOS 调试：必须签名后才能编译安装（Xcode 打开 `ios/Runner.xcworkspace`），同时需要打开 iPhone 的开发者模式。安装后还要到「设置 → 通用 → VPN 与设备管理」里信任这个开发者 App，否则点开会被系统拦住。
@@ -220,4 +220,4 @@ iPhone 14（6GB 内存，iOS 26.6.2）。
 
 总结
 
-生成速度大约 25 token/s 或以上时，使用体验开始感觉不错。以上速度来自 2021 年的 Galaxy S21 和 2022 年的 iPhone 14。近三年的主流 Android 手机从 8 GB 起。iPhone 15 Pro 和 iPhone 16 全系是 8 GB，iPhone 17 / 18 是 8 GB，iPhone 17 Pro 和 iPhone 18 Pro 是 12 GB。同时这些手机的处理器也更快，提供更强的推理能力。GPTAnywhere 会更顺畅的运行。
+生成速度大约 25 token/s 或以上时，使用体验开始感觉不错。以上速度来自 2021 年的 Galaxy S21 和 2022 年的 iPhone 14。近三年的主流 Android 手机从 8 GB 起。iPhone 15 Pro 和 iPhone 16 全系是 8 GB，iPhone 17 / 18 是 8 GB，iPhone 17 Pro 和 iPhone 18 Pro 是 12 GB。同时这些手机的处理器也更快，提供更强的推理能力。ChatAnywhere 会更顺畅的运行。

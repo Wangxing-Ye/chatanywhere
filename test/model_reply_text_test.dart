@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gptanywhere/features/chat/model_reply_text.dart';
+import 'package:chatanywhere/features/chat/model_reply_text.dart';
 
 void main() {
   test('emphasis markers become bold pieces', () {

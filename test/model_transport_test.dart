@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gptanywhere/services/model_transport.dart';
+import 'package:chatanywhere/services/model_transport.dart';
 
 void main() {
   test(

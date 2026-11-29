@@ -1,4 +1,4 @@
-package dev.local.gptanywhere
+package dev.local.chatanywhere
 
 import android.util.Log
 import io.flutter.embedding.android.FlutterActivity
@@ -197,8 +197,8 @@ class LlamaBridge(
     }
 
     companion object {
-        private const val METHOD = "dev.local.gptanywhere/llama"
-        private const val EVENTS = "dev.local.gptanywhere/llama_events"
+        private const val METHOD = "dev.local.chatanywhere/llama"
+        private const val EVENTS = "dev.local.chatanywhere/llama_events"
         private const val TAG = "LlamaBridge"
     }
 }

@@ -26,7 +26,7 @@ class HttpModelTransport implements ModelTransport {
         final existing = await partial.exists() ? await partial.length() : 0;
         final request = await client.getUrl(url);
         request.followRedirects = true;
-        request.headers.set(HttpHeaders.userAgentHeader, 'GPTAnywhere');
+        request.headers.set(HttpHeaders.userAgentHeader, 'ChatAnywhere');
         if (existing > 0) {
           request.headers.set(HttpHeaders.rangeHeader, 'bytes=$existing-');
         }

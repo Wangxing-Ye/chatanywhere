@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "dev.local.gptanywhere"
+    namespace = "dev.local.chatanywhere"
     // Pinned from Flutter 3.41.6 on 2026-11-02.
     compileSdk = 36
     ndkVersion = "28.2.13676358"
@@ -22,7 +22,7 @@ android {
 
     defaultConfig {
         // Local id only. Not the store applicationId.
-        applicationId = "dev.local.gptanywhere"
+        applicationId = "dev.local.chatanywhere"
         minSdk = 24
         targetSdk = 36
         versionCode = flutter.versionCode

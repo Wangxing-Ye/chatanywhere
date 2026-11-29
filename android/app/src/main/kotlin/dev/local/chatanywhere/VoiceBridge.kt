@@ -1,4 +1,4 @@
-package dev.local.gptanywhere
+package dev.local.chatanywhere
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -335,8 +335,8 @@ class VoiceBridge :
     }
 
     companion object {
-        private const val METHOD = "dev.local.gptanywhere/voice"
-        private const val EVENTS = "dev.local.gptanywhere/voice_events"
+        private const val METHOD = "dev.local.chatanywhere/voice"
+        private const val EVENTS = "dev.local.chatanywhere/voice_events"
         private const val REQUEST_PERMISSION = 4813
         private const val SAMPLE_RATE = 16000
         private const val MAX_RECORD_MS = 30000

@@ -1,6 +1,6 @@
-# GPTAnywhere 工程约束
+# ChatAnywhere 工程约束
 
-本文件与 `.cursor/rules/translateanywhere.mdc` 同等有效。产品是手机上的离线对话，以及文字、图片和语音翻译。范围以 `docs/PRD.md` 为准。
+本文件与 `.cursor/rules/chatanywhere.mdc` 同等有效。产品是手机上的离线对话，以及文字、图片和语音翻译。范围以 `docs/PRD.md` 为准。
 
 ## 工作方式
 

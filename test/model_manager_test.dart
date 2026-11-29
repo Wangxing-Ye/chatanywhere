@@ -2,10 +2,10 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gptanywhere/domain/app_error.dart';
-import 'package:gptanywhere/services/model_catalog.dart';
-import 'package:gptanywhere/services/model_manager.dart';
-import 'package:gptanywhere/services/model_transport.dart';
+import 'package:chatanywhere/domain/app_error.dart';
+import 'package:chatanywhere/services/model_catalog.dart';
+import 'package:chatanywhere/services/model_manager.dart';
+import 'package:chatanywhere/services/model_transport.dart';
 
 void main() {
   test('failed download keeps the active model', () async {

@@ -4,14 +4,14 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gptanywhere/domain/engines.dart';
-import 'package:gptanywhere/services/chat_prompts.dart';
-import 'package:gptanywhere/services/llama_chat_engine.dart';
-import 'package:gptanywhere/services/llama_cli_output.dart';
-import 'package:gptanywhere/services/llama_translation_engine.dart';
-import 'package:gptanywhere/services/model_catalog.dart';
-import 'package:gptanywhere/services/model_manager.dart';
-import 'package:gptanywhere/services/model_transport.dart';
+import 'package:chatanywhere/domain/engines.dart';
+import 'package:chatanywhere/services/chat_prompts.dart';
+import 'package:chatanywhere/services/llama_chat_engine.dart';
+import 'package:chatanywhere/services/llama_cli_output.dart';
+import 'package:chatanywhere/services/llama_translation_engine.dart';
+import 'package:chatanywhere/services/model_catalog.dart';
+import 'package:chatanywhere/services/model_manager.dart';
+import 'package:chatanywhere/services/model_transport.dart';
 
 void main() {
   test('program marks and command text are left out of the reply', () {

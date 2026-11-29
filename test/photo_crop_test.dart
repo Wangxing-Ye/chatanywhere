@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gptanywhere/services/crop_image.dart';
+import 'package:chatanywhere/services/crop_image.dart';
 
 void main() {
   testWidgets('a crop keeps only the selected rectangle', (tester) async {

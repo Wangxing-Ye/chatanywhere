@@ -39,7 +39,7 @@ class AppText {
     return AppText(InterfaceScope.languageOf(context));
   }
 
-  String get appTitle => 'GPTAnywhere';
+  String get appTitle => 'ChatAnywhere';
   String get settings => pick('Settings', '设置');
   String get chatTab => pick('Chat', '对话');
   String get textTab => pick('Text', '文字');
