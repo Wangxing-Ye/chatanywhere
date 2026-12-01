@@ -6,9 +6,11 @@
 
 ChatAnywhere 在手机上使用端侧大模型实现对话，并翻译文字、图片和语音。模型下载到本机后可以离线使用，不按token付费，对话原文、图片、录音和结果也不会上传。无需联网、兼顾免费使用与隐私安全。
 
-![对话](docs/screenshots/chat.jpg)![对话故事](docs/screenshots/chat-story.jpg)![语音翻译](docs/screenshots/voice.jpg)
+<img src="docs/screenshots/chat.jpg" alt="对话" width="400"> <img src="docs/screenshots/chat-story.jpg" alt="对话故事" width="400">
 
-![文本模型](docs/screenshots/text-models-1.jpg)![文本模型，续](docs/screenshots/text-models-2.jpg)![语音模型](docs/screenshots/speech-models.jpg)
+<img src="docs/screenshots/voice.jpg" alt="语音翻译" width="400"> <img src="docs/screenshots/text-models-1.jpg" alt="文本模型" width="400">
+
+<img src="docs/screenshots/text-models-2.jpg" alt="文本模型，续" width="400"> <img src="docs/screenshots/speech-models.jpg" alt="语音模型" width="400">
 
 ## 功能
 
