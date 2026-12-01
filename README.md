@@ -6,11 +6,9 @@
 
 ChatAnywhere uses on-device large language models on a phone for conversation, and for translating text, photos, and speech. After a model is downloaded to the phone, it works offline. Use is not charged per token. The original text, pictures, recordings, and results are not uploaded. It does not need a network connection, and it is meant for free use and privacy.
 
-<img src="docs/screenshots/chat.jpg" alt="Chat" width="400"> <img src="docs/screenshots/chat-story.jpg" alt="Chat story" width="400">
+<img src="docs/screenshots/chat.jpg" alt="Chat" width="266"> <img src="docs/screenshots/chat-story.jpg" alt="Chat story" width="266"> <img src="docs/screenshots/voice.jpg" alt="Voice translation" width="266">
 
-<img src="docs/screenshots/voice.jpg" alt="Voice translation" width="400"> <img src="docs/screenshots/text-models-1.jpg" alt="Text models" width="400">
-
-<img src="docs/screenshots/text-models-2.jpg" alt="Text models, continued" width="400"> <img src="docs/screenshots/speech-models.jpg" alt="Speech models" width="400">
+<img src="docs/screenshots/text-models-1.jpg" alt="Text models" width="266"> <img src="docs/screenshots/text-models-2.jpg" alt="Text models, continued" width="266"> <img src="docs/screenshots/speech-models.jpg" alt="Speech models" width="266">
 
 ## Features
 
